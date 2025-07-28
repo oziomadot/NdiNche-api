@@ -1,0 +1,20 @@
+<!-- resources/views/components/layouts/app.blade.php -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Livewire App</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js']) <!-- or use mix if you're on Laravel Mix -->
+    @livewireStyles
+</head>
+<body>
+    {{ $slot }}
+
+    @livewireScripts
+
+
+
+</body>
+</html>
+
