@@ -64,6 +64,7 @@ Route::post('/upload-id', [IdCardController::class, 'store']);
 Route::post('/verify-face-video', [IdCardController::class, 'verifyFaceVideo']);
 
 Route::post('/user/{id}', [UserController::class, 'updateEmail']);
+Route::post('/practice-complete/{userId}', [IdCardController::class, 'practiceComplete']);
 
 
 Route::get('/id-cards/{userId}', [IdCardController::class, 'show']);

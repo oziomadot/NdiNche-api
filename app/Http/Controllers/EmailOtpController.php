@@ -125,7 +125,7 @@ public function verifyOtp(Request $request, SmsOtpService $sendSmsOtp)
 public function resendSmsToken(Request $request, SmsOtpService $sendSmsOtp){
 
      $request->validate([
-        'phonenumber' => 'required|string',
+
         'userId' => 'required|exists:users,id',
     ]);
 

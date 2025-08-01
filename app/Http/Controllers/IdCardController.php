@@ -2,10 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\PracticeCompleteMail;
 use App\Models\IdCard;
 use App\Models\PersonalDetails;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\ValidationException;
 
 class IdCardController extends Controller
@@ -131,7 +134,7 @@ $next = '/face-scan';
         Log::info('ID verified ');
  try {
         $validated = $request->validate([
-            'video' => 'required|file|mimetypes:video/mp4,video/avi,video/mpeg,video/quicktime|max:10240'
+            'result' => 'required|file|mimetypes:video/mp4,video/avi,video/mpeg,video/quicktime|max:10240'
         ]);
     } catch (ValidationException $e) {
         Log::error('Video validation failed', [
@@ -145,7 +148,7 @@ $next = '/face-scan';
         ], 422);
     }
 
-    $videoPath = $request->file('video')->store('videos', 'public');
+    $videoPath = $request->file('result')->store('videos', 'public');
 
     Log::info('Uploaded video to: ' . $videoPath);
 
@@ -160,6 +163,7 @@ $next = '/face-scan';
             'userId' => $request->userId,
             'next' =>$next,
              'registrationComplete' => true,
+             'Iunderstood' => false,
             'message' => 'ID verification status updated successfully.'], 200);
 
 }
@@ -232,6 +236,23 @@ $next = '/face-scan';
     @unlink($framePath);
 
     return response()->json(['success' => true, 'next' => '/next-step']);
+}
+
+
+public function practiceComplete($userId){
+
+     $user = User::find($userId);
+    if (!$user) return response()->json(['success' => false], 404);
+      $token = $user->createToken('auth_token')->plainTextToken;
+
+    Mail::to($user->email)->send(new PracticeCompleteMail($user));
+
+    return response()->json([
+        'success' => true,
+    'token' => $token,
+     'message' => 'Your practice has been completed. You will receive an email with further instructions.',
+     ]);
+
 }
 
 }
