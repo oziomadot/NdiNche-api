@@ -18,6 +18,7 @@ return new class extends Migration
             $table->decimal('longitude', 10, 7);
             $table->text('message')->nullable(); // optional custom message
             $table->enum('status', ['pending', 'resolved'])->default('pending');
+             $table->boolean('tracking_status')->default(true);
             $table->timestamp('alerted_at'); // when the alert was sent
             $table->timestamps();
         });

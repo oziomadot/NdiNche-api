@@ -6,6 +6,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Lga;
+use App\Models\Location;
 use App\Models\State;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -14,25 +15,39 @@ class LocationController extends Controller
 {
     public function store(Request $request)
     {
-        $request->validate([
-            'latitude' => 'required|numeric',
-            'longitude' => 'required|numeric',
-            'timestamp' => 'nullable|date',
-        ]);
+        Log::info('Location data received:', $request->all());
 
-        // Store or process location (you can save to DB or forward to security office)
-         $request->user()->locations()->create([
-            'user_id' => $request->user()->id,
-            'lat' => $request->latitude,
-            'lng' => $request->longitude,
-            'timestamp' => $request->timestamp ?? now()
-        ]);
+       $request->validate([
+        'latitude' => 'required|numeric',
+        'longitude' => 'required|numeric',
+        'timestamp' => 'nullable|date',
+    ]);
 
-        // $request->validate(['token' => 'required']);
-        // $request->user()->pushTokens()->create(['token' => $request->token]);
-        // return response()->json(['message' => 'Token stored']);
+    // Get the authenticated user
+    $user = $request->userId;
 
-        return response()->json(['message' => 'Location saved']);
+    // Check if the user already has an active distress alert
+    $alert = Location::updateOrCreate(
+        [
+            'user_id' => $user,
+            'tracking_status' => 1, // Only update if still active
+        ],
+        [
+            'latitude' => $request->latitude,
+            'longitude' => $request->longitude,
+            'timestamp' => $request->timestamp ?? now(),
+        ]
+    );
+
+    return response()->json([
+        'message' => $alert->wasRecentlyCreated ? 'Distress alert created' : 'Distress alert updated',
+        'alert' => $alert,
+    ]);
+    }
+
+    public function updateTrackingStatus()
+    {
+        //Update that client has be rescued
     }
 
 

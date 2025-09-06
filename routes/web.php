@@ -1,7 +1,12 @@
 <?php
 
+use App\Http\Controllers\Controller;
+use App\Http\Controllers\GeneralController;
+use App\Http\Controllers\OnDutyOfficersController;
+use App\Http\Controllers\StaffAuthController;
 use App\Livewire\NdiNche\Dashboard;
 use App\Livewire\NdiNche\Login;
+use App\Models\OnDutyOfficers;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
@@ -16,17 +21,22 @@ Route::get('/', function () {
     return view('welcome');
 });
 //
-Route::middleware('auth:staff')->group(function () {
-Route::get('/dashboard', Dashboard::class)->name("dashboard");
-});
+// Route::middleware('auth:staff')->group(function () {
+// Route::get('/dashboard', Dashboard::class)->name("dashboard");
+// });
 
+// Route::middleware('auth:staff')->group(function () {
+    Route::get('/dashboard', [GeneralController::class, 'dashboard'])->name('dashboard');
+    Route::post('/assign-officer', [OnDutyOfficersController::class, 'assign']);
+// });
 
 
 Route::get('/login', Login::class)->name('login'); // <- this name is important!
+Route::post('/login', [StaffAuthController::class, 'StaffLogin']);
 
-Route::middleware(['auth:sanctum', 'verified'])->get('/dashboard', function () {
-    return view('dashboard');
-});
+// Route::middleware(['auth:sanctum', 'verified'])->get('/dashboard', function () {
+//     return view('dashboard');
+// });
 
 // Route::get('/email/verify/{id}/{hash}', 'VerificationController@verify')
 //     ->middleware(['signed', 'throttle:6,1'])

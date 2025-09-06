@@ -19,6 +19,7 @@ use App\Models\SmsOtp;
 use App\Services\EmailOtpService;
 use App\Services\SmsOtpService;
 use App\Services\SmsService;
+use Illuminate\Database\QueryException;
 
 class UserController extends Controller
 {
@@ -97,11 +98,18 @@ class UserController extends Controller
             'userEmail' => $user->email,
             'userPhonenumber' => $user->phonenumber
         ], 201);
-    } catch (\Exception $e) {
-        \Log::error('Registration error: ' . $e->getMessage());
-        return response()->json(['error' => 'Registration failed', 'details' => $e->getMessage()], 500);
+    } catch (QueryException $e) {
+        if ($e->getCode() == 23000) { // MySQL duplicate entry
+            return response()->json([
+                'message' => 'The phone number or email already exists.'
+            ], 409); // Conflict HTTP status
+        }
+        return response()->json([
+            'message' => 'Something went wrong. Please try again.'
+        ], 500);
     }
-    }
+}
+
 
     /**
      * Display the specified resource.

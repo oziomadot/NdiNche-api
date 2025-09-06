@@ -62,16 +62,18 @@ public function distressAlerts()
     return $this->hasMany(DistressAlert::class);
 }
 
+public function inDistressContacts()
+{
+    return $this->hasMany(InDistressContact::class);
+}
+
+
 public function state()
 {
 
 }
 
 
-public function InDistressContact()
-{
-    return $this->hasMany(InDistressContact::class);
-}
 
 public function smsOtp()
     {

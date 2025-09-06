@@ -7,6 +7,7 @@ use Livewire\Component;
 use App\Models\Staff;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 
 class Login extends Component
 {
@@ -22,21 +23,23 @@ class Login extends Component
 
     public function loginStaff()
         {
-
+Log::info('Attempting to login staff with ID: '. $this->staffid);
 
         $validated = $this->validate([
-        'userid' => ['required', 'string'],
-        'password' => ['required'],
+        'staffid' => ['required', 'string'],
+        // 'password' => ['required'],
     ]);
 
+
     $credentials = [
-        'userid' => $validated['userid'],
-        'password' => $validated['password'],
+        'staffid' => $validated['staffid'],
+        // 'password' => $validated['password'],
     ];
 
         // Attempt login using the 'staff' guard
     if (Auth::guard('staff')->attempt($credentials)) {
 
+        //  Auth::guard('staff')->login($staff);
 
          Auth::shouldUse('staff'); // Explicitly set current guard
          session()->regenerate();

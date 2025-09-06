@@ -19,6 +19,7 @@ use App\Http\Controllers\VerificationController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Livewire\Client\MaritalStatus;
+use App\Livewire\DistressAlert;
 use App\Models\InDistressContact;
 use App\Models\Partner;
 use App\Models\PersonalDetails;
@@ -45,11 +46,13 @@ Route::get('/states/{id}/lgas', [GeneralController::class, 'getLgas']);
 
 
 Route::middleware('auth:sanctum')->group(function () {
-    Route::post('/location', [LocationController::class, 'store']);
-    Route::get('/distress-alerts', [DistressAlertController::class, 'index']);
+    Route::post('/send-location', [LocationController::class, 'store']);
+    Route::post('/distress-alert', [DistressAlertController::class, 'store']);
     Route::post('/expo-token', [PushTokenController::class, 'store']);
+     Route::post('/alerts/{alert}/tracking-status', [LocationController::class, 'updateTrackingStatus']);
+    Route::get('/alerts/status/{userId}',[LocationController::class, 'updateTrackingStatus']);
 });
-
+// Route::post('/send-location', [LocationController::class,'sendLocation']);
 
 // For NdiNche (users)
 Route::post('/login', [UserAuthController::class, 'userLogin']);
