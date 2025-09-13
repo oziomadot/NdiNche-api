@@ -21,4 +21,4 @@ yarn-error.log
 /.nova
 /.vscode
 /.zed
-NdiNche-electron/node_modules/
+/NdiNche-electron/node_modules/
