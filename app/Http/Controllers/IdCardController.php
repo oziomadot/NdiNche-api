@@ -123,7 +123,7 @@ $next = '/face-scan';
      */
     public function update(Request $request, $userId)
     {
-        Log::info('Received update data: ', $request->all());
+        Log::info('Received update data video: ', $request->all());
 
          $idCard = IdCard::where('user_id', $userId)->first();
 

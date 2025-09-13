@@ -82,7 +82,7 @@ if ($imageValidator->fails()) {
 }
 
 $validated = $validator->validated();
-$imagePath = $request->file('image')->store('public/profile_images');
+$imagePath = $request->file('image')->store('profile_images', 'public');
 \Log::info('Stored profile image: ', ['path' => $imagePath]);
 
 try {

@@ -80,6 +80,37 @@ public function smsOtp()
         return $this->hasMany(SmsOtp::class);
     }
 
+    public function personalDetails()
+    {
+        return $this->hasOne(PersonalDetails::class);
+    }
+
+
+    public function homes()
+    {
+        return $this->hasOne(Homes::class);
+    }
+
+    public function partners()
+    {
+        return $this->hasMany(Partner::class);
+    }
+
+    public function parents()
+    {
+        return $this->hasMany(Parents::class);
+    }
+
+    public function children()
+    {
+        return $this->hasMany(Children::class);
+    }
+
+    public function siblings()
+    {
+        return $this->hasMany(Siblings::class);
+    }
+
 
 
 }

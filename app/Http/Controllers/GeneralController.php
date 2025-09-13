@@ -67,9 +67,12 @@ class GeneralController extends Controller
 
 public function dashboard()
 {
-    $alerts = DistressAlert::with(['user.inDistressContacts'])
+    $alerts = DistressAlert::with(['user.inDistressContacts.relation', 'user.personalDetails', 'user.homes',
+    'user.partners', 'user.parents', 'user.children', 'user.siblings'])
     ->latest()
     ->get();
+
+
 
 foreach ($alerts as $alert) {
     $alert->address = $this->getAddressFromCoordinates($alert->latitude, $alert->longitude);

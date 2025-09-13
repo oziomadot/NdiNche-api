@@ -27,13 +27,13 @@ Log::info('Attempting to login staff with ID: '. $this->staffid);
 
         $validated = $this->validate([
         'staffid' => ['required', 'string'],
-        // 'password' => ['required'],
+        'password' => ['required'],
     ]);
 
 
     $credentials = [
         'staffid' => $validated['staffid'],
-        // 'password' => $validated['password'],
+        'password' => $validated['password'],
     ];
 
         // Attempt login using the 'staff' guard

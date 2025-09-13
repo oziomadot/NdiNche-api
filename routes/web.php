@@ -15,12 +15,13 @@ use Illuminate\Support\Facades\Route;
 // use App\Livewire\StaffLogin;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
+use App\Livewire\NdiNche\welcome;
 
 
-Route::get('/', function () {
-    return view('welcome');
-});
-//
+// Route::get('/', function () {
+//     return view('welcome');
+// });
+Route::get('/', Welcome::class);
 // Route::middleware('auth:staff')->group(function () {
 // Route::get('/dashboard', Dashboard::class)->name("dashboard");
 // });

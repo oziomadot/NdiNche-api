@@ -20,7 +20,7 @@ return [
     // ADD THIS
     'staff' => [
         'driver' => 'session',
-        'provider' => 'staff',
+        'provider' => 'staffs',
     ],
 ],
 
@@ -31,7 +31,7 @@ return [
     ],
 
     // ADD THIS
-    'staff' => [
+    'staffs' => [
         'driver' => 'eloquent',
         'model' => App\Models\Staff::class,
     ],
